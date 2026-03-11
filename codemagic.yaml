@@ -1,0 +1,29 @@
+workflows:
+  ios-workflow:
+    name: RunningStats iOS Workflow
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Build iOS App
+        script: |
+          xcodebuild build \
+            -project RunningStats.xcodeproj \
+            -scheme RunningStats \
+            -sdk iphoneos \
+            -configuration Release \
+            -archivePath build/RunningStats.xcarchive \
+            archive
+      - name: Export IPA
+        script: |
+          xcodebuild -exportArchive \
+            -archivePath build/RunningStats.xcarchive \
+            -exportOptionsPlist exportOptions.plist \
+            -exportPath build/ipa
+    artifacts:
+      - build/ipa/*.ipa
+      - build/RunningStats.xcarchive
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
